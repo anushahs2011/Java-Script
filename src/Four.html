@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form</title>
+</head>
+<body>
+<script>
+    function demo()
+    {
+        let name1=document.getElementById("name1").value;
+        let pass1=document.getElementById("pass1").value;
+        if(name1==pass1)
+            alert("name and password are matched")
+        else
+            document.write("<h4> name and password are not matched</h4>")
+    }
+</script>
+<form>
+    <h2>Login</h2>
+    <label> User name : </label>
+    <input id="name1" type="text" placeholder="Enter name "><br><br>
+    <label> User password : </label>
+    <input id="pass1" type="text" placeholder="Enter password "><br><br>
+    <button id="btn" onclick="demo()">submit</button>
+</form>
+</body>
+</html>

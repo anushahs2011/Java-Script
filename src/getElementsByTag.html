@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>getElementsByTagName</title>
+</head>
+<script>
+    function demo()
+    {
+    let d=document.getElementsByTagName("p");
+<!--    d[0].style.color="green"-->
+<!--    d[1].style.color="blue"-->
+<!--    d[2].style.color="yellow"-->
+    for(let i=0; i<d.length; i++)
+    {
+        d[i].style.color="yellow";
+    }
+}
+</script>
+<body>
+<p>Java </p>
+<p>Spring Boot</p>
+<p>Java Script</p>
+<p>React</p>
+<button onclick="demo()">click</button>
+</body>
+</html>

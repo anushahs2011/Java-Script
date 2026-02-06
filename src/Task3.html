@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern To-Do List</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .todo-box{
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input-area{
+            display: flex;
+            gap: 10px;
+        }
+
+        input{
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus{
+            border-color: #667eea;
+        }
+
+        button{
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #5a67d8;
+        }
+
+        ul{
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        li{
+            background: #f4f4f4;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            animation: fadeIn 0.4s ease;
+        }
+
+        li span{
+            flex: 1;
+        }
+
+        li.completed span{
+            text-decoration: line-through;
+            color: green;
+        }
+
+        .delete{
+            margin-left: 10px;
+            color: red;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="todo-box">
+    <h2>📝 My To-Do List</h2>
+
+    <div class="input-area">
+        <input id="input" placeholder="Enter a task">
+        <button id="button">Add</button>
+    </div>
+
+    <ul id="ulist"></ul>
+</div>
+
+<script>
+    let input1 = document.getElementById("input")
+    let button1 = document.getElementById("button")
+    let ulist1 = document.getElementById("ulist")
+
+    button1.addEventListener("click", function () {
+        let data = input1.value.trim()
+
+        if (data === "")
+            return
+
+        let li = document.createElement("li")
+
+        let span = document.createElement("span")
+        span.innerText = data
+
+        let del = document.createElement("span")
+        del.innerText = "✖"
+        del.classList.add("delete")
+
+        li.appendChild(span)
+        li.appendChild(del)
+
+        span.addEventListener("click", function () {
+            li.classList.toggle("completed")
+        })
+
+        del.addEventListener("click", function () {
+            li.remove()
+        })
+
+        ulist1.appendChild(li)
+        input1.value = ""
+    })
+</script>
+
+</body>
+</html>
